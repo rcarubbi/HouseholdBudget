@@ -1,0 +1,133 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="HouseholdBudget.Desktop.MainWindow" x:CompileBindings="False"
+        Title="Casa em dia" Width="1300" Height="900" MinWidth="900" MinHeight="650"
+        Background="#F6F5EE" Foreground="#211D35">
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="16,10"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="MinHeight" Value="38"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="MinHeight" Value="38"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#625B70"/>
+    </Style>
+  </Window.Styles>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="#443379" Padding="36,18">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="casa em dia." Foreground="White" FontSize="25" FontWeight="Bold"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+          <Button Content="‹" Click="PreviousMonth_Click" Background="#594A8B" Foreground="White" ToolTip.Tip="Mês anterior"/>
+          <TextBlock Name="MonthLabel" Foreground="White" VerticalAlignment="Center" FontWeight="SemiBold" MinWidth="160" TextAlignment="Center"/>
+          <Button Content="›" Click="NextMonth_Click" Background="#594A8B" Foreground="White" ToolTip.Tip="Próximo mês"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="45,34" Spacing="24">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="5">
+            <TextBlock Text="Seu mês em perspectiva." FontSize="34" FontWeight="Bold"/>
+            <TextBlock Text="Organize seu dinheiro com clareza." Foreground="#716B7A"/>
+          </StackPanel>
+          <Button Grid.Column="1" Content="+ Novo lançamento" Click="New_Click" Background="#E96951" Foreground="White" VerticalAlignment="Center"/>
+        </Grid>
+        <Grid ColumnDefinitions="1.2*,*" ColumnSpacing="18">
+          <Border Background="#F6C94A" CornerRadius="16" Padding="28">
+            <StackPanel Spacing="14">
+              <TextBlock Text="SALDO DO MÊS" Classes="caption"/>
+              <TextBlock Name="BalanceText" FontSize="38" FontWeight="Bold"/>
+              <TextBlock Text="Receitas menos despesas previstas"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Background="#E4F0D8" CornerRadius="16" Padding="28">
+            <StackPanel Spacing="16">
+              <TextBlock Text="COMO O MÊS SE DIVIDE" Classes="caption"/>
+              <Grid ColumnDefinitions="*,*">
+                <StackPanel><TextBlock Text="Receitas"/><TextBlock Name="IncomeText" FontSize="25" FontWeight="Bold"/></StackPanel>
+                <StackPanel Grid.Column="1"><TextBlock Text="Despesas"/><TextBlock Name="ExpenseText" FontSize="25" FontWeight="Bold"/></StackPanel>
+              </Grid>
+              <ProgressBar Name="ExpenseProgress" Minimum="0" Maximum="100" Height="12" Foreground="#443379"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Grid ColumnDefinitions="*,300" ColumnSpacing="24">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="Seus lançamentos" FontSize="23" FontWeight="Bold"/>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button Content="Editar" Click="Edit_Click"/>
+                <Button Content="Excluir" Click="Delete_Click"/>
+              </StackPanel>
+            </Grid>
+            <Border Background="White" CornerRadius="14" Padding="12">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="2*,1.1*,1.3*,1.2*" Margin="12,5">
+                  <TextBlock Text="DESCRIÇÃO" Classes="caption"/>
+                  <TextBlock Grid.Column="1" Text="CATEGORIA" Classes="caption"/>
+                  <TextBlock Grid.Column="2" Text="TIPO" Classes="caption"/>
+                  <TextBlock Grid.Column="3" Text="VALOR" Classes="caption" TextAlignment="Right"/>
+                </Grid>
+                <ListBox Name="EntriesList" MinHeight="160">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <Grid ColumnDefinitions="2*,1.1*,1.3*,1.2*" Margin="4,8">
+                        <TextBlock Text="{Binding Description}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Category}"/>
+                        <TextBlock Grid.Column="2" Text="{Binding Frequency}"/>
+                        <TextBlock Grid.Column="3" Text="{Binding Amount}" TextAlignment="Right" FontWeight="SemiBold"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Name="EmptyText" Text="Nenhum lançamento neste mês. Adicione o primeiro para começar." Foreground="#716B7A" TextWrapping="Wrap" Margin="12"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+          <Border Grid.Column="1" Background="#E96951" CornerRadius="16" Padding="25" VerticalAlignment="Top">
+            <StackPanel Spacing="12">
+              <TextBlock Text="ORÇAMENTO MENSAL" Foreground="White" FontWeight="SemiBold"/>
+              <TextBlock Name="RemainingText" Foreground="White" FontSize="30" FontWeight="Bold"/>
+              <TextBlock Text="disponíveis neste mês" Foreground="White"/>
+              <TextBlock Name="BudgetText" Foreground="White" TextWrapping="Wrap"/>
+              <TextBlock Text="Definir orçamento (£)" Foreground="White" Margin="0,12,0,0"/>
+              <TextBox Name="BudgetInput" PlaceholderText="0.00"/>
+              <Button Content="Salvar orçamento" Click="SaveBudget_Click" Background="#443379" Foreground="White"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Border Name="Editor" IsVisible="False" Background="White" CornerRadius="16" Padding="25">
+          <StackPanel Spacing="15">
+            <TextBlock Name="EditorTitle" Text="Novo lançamento" FontSize="23" FontWeight="Bold"/>
+            <Grid ColumnDefinitions="2*,1.2*,1*,1*" ColumnSpacing="12">
+              <StackPanel Spacing="6"><TextBlock Text="Descrição"/><TextBox Name="DescriptionInput"/></StackPanel>
+              <StackPanel Grid.Column="1" Spacing="6"><TextBlock Text="Categoria"/><TextBox Name="CategoryInput"/></StackPanel>
+              <StackPanel Grid.Column="2" Spacing="6"><TextBlock Text="Valor (£)"/><TextBox Name="AmountInput" PlaceholderText="0.00"/></StackPanel>
+              <StackPanel Grid.Column="3" Spacing="6"><TextBlock Text="Movimento"/><ComboBox Name="KindInput" SelectedIndex="0"><ComboBoxItem Content="Despesa"/><ComboBoxItem Content="Receita"/></ComboBox></StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+              <StackPanel Spacing="6"><TextBlock Text="Data inicial"/><DatePicker Name="StartInput"/></StackPanel>
+              <StackPanel Grid.Column="1" Spacing="6"><TextBlock Text="Frequência"/><ComboBox Name="FrequencyInput" SelectedIndex="0" SelectionChanged="Frequency_Changed"><ComboBoxItem Content="Pontual"/><ComboBoxItem Content="Recorrente"/><ComboBoxItem Content="Parcelada"/></ComboBox></StackPanel>
+              <StackPanel Grid.Column="2" Spacing="6"><TextBlock Text="Número de parcelas"/><NumericUpDown Name="InstallmentsInput" Minimum="1" Maximum="600" Value="1" IsEnabled="False"/></StackPanel>
+            </Grid>
+            <TextBlock Text="Ao editar ou excluir, toda a série será alterada." Foreground="#716B7A"/>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button Content="Salvar lançamento" Click="SaveEntry_Click" Background="#443379" Foreground="White"/>
+              <Button Content="Cancelar" Click="Cancel_Click"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <TextBlock Name="StatusText" Foreground="#8F2C20" TextWrapping="Wrap"/>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

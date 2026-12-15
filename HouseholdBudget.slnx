@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="src/HouseholdBudget.Domain/HouseholdBudget.Domain.csproj" />
+  <Project Path="src/HouseholdBudget.Application/HouseholdBudget.Application.csproj" />
+  <Project Path="src/HouseholdBudget.Infrastructure/HouseholdBudget.Infrastructure.csproj" />
+  <Project Path="src/HouseholdBudget.Desktop/HouseholdBudget.Desktop.csproj" />
+  <Project Path="tests/HouseholdBudget.Domain.Tests/HouseholdBudget.Domain.Tests.csproj" />
+  <Project Path="tests/HouseholdBudget.Application.Tests/HouseholdBudget.Application.Tests.csproj" />
+  <Project Path="tests/HouseholdBudget.Infrastructure.Tests/HouseholdBudget.Infrastructure.Tests.csproj" />
+  <Project Path="tests/HouseholdBudget.Architecture.Tests/HouseholdBudget.Architecture.Tests.csproj" />
+</Solution>

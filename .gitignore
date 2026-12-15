@@ -1,0 +1,19 @@
+# .NET build output
+**/bin/
+**/obj/
+.vs/
+
+# Local application data
+*.db
+*.db-shm
+*.db-wal
+
+# Local diagnostics and conversion artifacts
+.artifacts/
+.impeccable/
+
+# IDE and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
